@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { processPayment } from '../services/paymentService.js'
 import { MAX_ATTEMPTS, PAYMENT_STATUS } from '../types/payment.js'
 import { detectCardType, onlyDigits } from '../utils/formatters.js'
+import { loadHistory } from '../utils/storage.js'
 
 export const submitPayment = createAsyncThunk('payment/submit', processPayment, {
   // Blocks double submits, a 4th attempt and re-paying a successful transaction
@@ -16,7 +17,7 @@ export const submitPayment = createAsyncThunk('payment/submit', processPayment, 
 
 const paymentSlice = createSlice({
   name: 'payment',
-  initialState: { status: PAYMENT_STATUS.IDLE, currentId: null, history: [] },
+  initialState: { status: PAYMENT_STATUS.IDLE, currentId: null, history: loadHistory() },
   reducers: {
     resetPayment: (state) => {
       state.status = PAYMENT_STATUS.IDLE
