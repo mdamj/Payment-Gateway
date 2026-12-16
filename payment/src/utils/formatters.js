@@ -27,3 +27,6 @@ export function formatAmount(value) {
   const [whole, ...rest] = value.replace(/[^\d.]/g, '').split('.')
   return rest.length ? `${whole}.${rest.join('').slice(0, 2)}` : whole
 }
+
+export const formatMoney = (amount, currency) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency }).format(amount)
